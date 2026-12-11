@@ -26,7 +26,7 @@ return {
         group = group,
         buffer = bufnr,
         callback = function()
-          local params = vim.lsp.util.make_range_params()
+          local params = vim.lsp.util.make_range_params(0, 'utf-8')
           params.context = { only = { 'source.organizeImports' } }
 
           local result = vim.lsp.buf_request_sync(bufnr, 'textDocument/codeAction', params, 3000)
