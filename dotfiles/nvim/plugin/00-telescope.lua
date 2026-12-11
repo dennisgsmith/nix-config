@@ -101,6 +101,12 @@ telescope.setup {
       '!**/dist/*',
       '--glob',
       '!**/.next/*',
+      '--glob',
+      '!**/go.sum',
+      '--glob',
+      '!**/go.work.sum',
+      '--glob',
+      '!**/bin/*',
     },
     mappings = {
       i = {
@@ -120,6 +126,12 @@ telescope.setup {
   extensions = {
     live_grep_args = {
       auto_quoting = true,
+      debounce = 150,
+      on_input_filter_cb = function(prompt)
+        if #prompt < 2 then
+          return { prompt = '' }
+        end
+      end,
       mappings = {
         i = {
           ['<C-8>'] = lga_actions.quote_prompt(),

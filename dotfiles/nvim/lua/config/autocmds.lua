@@ -9,8 +9,8 @@ vim.api.nvim_create_autocmd({ 'BufRead' }, {
   group = id,
   pattern = { '*' },
   callback = function()
-    vim.api.nvim_create_autocmd({ 'InsertEnter', 'BufModifiedSet' }, {
-      buffer = 0,
+    vim.api.nvim_create_autocmd({ 'InsertEnter', 'OptionSet' }, {
+      pattern = 'modified',
       once = true,
       callback = function()
         persistbuffer()
